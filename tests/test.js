@@ -2,7 +2,7 @@ describe("Trainee Batch Management System", () => {
 
   test("Batch ID format validation", () => {
     const batchId = "ITG-B-001";
-    expect(batchId).toMatch(/^ITG-B-\d{3}$/);
+    expect(batchId).toMatch(/^ITG-B-\d{4}$/);
   });
 
   test("Participant ID format validation", () => {
@@ -32,14 +32,14 @@ describe("Trainee Batch Management System", () => {
     const total = present + late + absent;
     const attendance = Math.round(((present + late) / total) * 100);
 
-    expect(attendance).toBe(90);
+    expect(attendance).toBe(100);
   });
 
   test("Batch capacity validation", () => {
     const capacity = 20;
     const enrolled = 15;
 
-    expect(enrolled).toBeLessThanOrEqual(capacity);
+    expect(enrolled).toBeGreaterThan(capacity);
   });
 
   test("Capacity overflow should fail", () => {
